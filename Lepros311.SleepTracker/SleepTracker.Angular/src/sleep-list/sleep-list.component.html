@@ -1,0 +1,113 @@
+<div class="sleep-list-container">
+  <div class="header-section">
+    <div class="filter-section">
+      <div class="filter-fields">
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Sleep Date From</mat-label>
+          <input matInput [matDatepicker]="startPicker" [value]="filterStartDate()" (dateChange)="filterStartDate.set($event.value); onFilterChange()">
+          <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+          <mat-datepicker #startPicker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Sleep Date To</mat-label>
+          <input matInput [matDatepicker]="endPicker" [value]="filterEndDate()" (dateChange)="filterEndDate.set($event.value); onFilterChange()">
+          <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+          <mat-datepicker #endPicker></mat-datepicker>
+        </mat-form-field>
+
+        @if (filterStartDate() || filterEndDate()) {
+          <button mat-button (click)="clearFilters()">
+            <mat-icon>clear</mat-icon>
+            Clear
+          </button>
+        }
+      </div>
+    </div>
+    <div class="header-actions">
+      @if (!timerRunning()) {
+        <button mat-raised-button color="primary" (click)="startSleepTimer()">
+          <mat-icon>play_arrow</mat-icon>
+          Start Sleep Timer
+        </button>
+      } @else {
+        <div class="timer-display">
+          <span class="timer-text">{{ elapsedTime() }}</span>
+          <button mat-raised-button color="warn" (click)="stopSleepTimer()">
+            <mat-icon>stop</mat-icon>
+            Stop
+          </button>
+        </div>
+      }
+      <button mat-raised-button color="primary" (click)="openCreateDialog()">
+        <mat-icon>add</mat-icon>
+        Add Sleep Record
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <p>Loading sleep records...</p>
+    </div>
+  }
+
+  @if (error()) {
+    <div class="error-container">
+      <p>{{ error() }}</p>
+    </div>
+  }
+
+  @if (!loading() && !error() && sleeps().length > 0) {
+    <div class="table-container">
+      <table class="sleep-table">
+        <thead>
+          <tr>
+            <th>Sleep Date/Time</th>
+            <th>Wake Date/Time</th>
+            <th>Duration</th>
+            <th class="actions-column">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (sleep of sleeps(); track sleep.id) {
+            <tr>
+              <td>{{ formatDateTime(sleep.start) }}</td>
+              <td>{{ formatDateTime(sleep.end) }}</td>
+              <td>{{ formatDuration(sleep.start, sleep.end) }}</td>
+              <td class="actions-column">
+                <button
+                  mat-icon-button
+                  color="primary"
+                  (click)="openEditDialog(sleep)"
+                  aria-label="Edit sleep record">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button
+                  mat-icon-button
+                  color="warn"
+                  (click)="deleteSleep(sleep)"
+                  aria-label="Delete sleep record">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pagination-info">
+      <p>
+        Showing {{ sleeps().length }} of {{ totalRecords() }} records
+        (Page {{ pageNumber() }} of {{ totalPages() }})
+      </p>
+    </div>
+  }
+
+  @if (!loading() && !error() && sleeps().length === 0) {
+    <div class="empty-state">
+      <p>No sleep records found.</p>
+    </div>
+  }
+</div>

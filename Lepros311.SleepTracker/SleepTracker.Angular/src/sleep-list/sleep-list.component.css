@@ -1,0 +1,249 @@
+.sleep-list-container {
+  padding: 1rem;
+  max-width: 100%;
+}
+
+.header-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter-section {
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.filter-fields {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.filter-field {
+  width: 100%;
+  max-width: 140px;
+  flex: 1 1 auto;
+  min-width: 120px;
+}
+
+.filter-fields button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Reduce font size on mobile only */
+@media (max-width: 599px) {
+  .filter-field ::ng-deep input {
+    font-size: 0.65rem !important;
+  }
+  
+  .filter-field ::ng-deep .mat-mdc-input-element {
+    font-size: 0.65rem !important;
+  }
+  
+  .filter-field ::ng-deep .mat-mdc-text-field-input {
+    font-size: 0.65rem !important;
+  }
+
+  .header-section {
+    gap: 0.25rem;
+  }
+}
+
+/* Make filter field labels smaller and more compact */
+.filter-field ::ng-deep .mat-mdc-form-field-label {
+  font-size: 0.75rem !important;
+}
+
+.filter-field ::ng-deep .mat-mdc-text-field-wrapper {
+  padding-top: 0 !important;
+}
+
+.filter-field ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+  min-height: 0 !important;
+}
+
+/* Make filter field labels smaller when they appear inside the field (before focus/value) */
+.filter-field ::ng-deep mat-label {
+  font-size: 0.75rem !important;
+}
+
+/* Restore normal size when label floats to notch */
+.filter-field ::ng-deep .mat-mdc-form-field.mat-focused mat-label,
+.filter-field ::ng-deep .mat-mdc-form-field.mat-form-field-has-value mat-label {
+  font-size: 0.75rem !important;
+}
+
+.header-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.timer-display {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.timer-text {
+  font-size: 1.25rem;
+  font-weight: 500;
+  font-family: 'Courier New', monospace;
+  color: var(--mat-sys-on-surface);
+  min-width: 80px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--mat-sys-on-surface);
+}
+
+/* Mobile-first: Stack table on small screens */
+.table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+}
+
+.sleep-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--mat-sys-surface);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.sleep-table thead {
+  background-color: var(--mat-sys-surface-variant);
+}
+
+.sleep-table th {
+  padding: 0.75rem;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--mat-sys-on-surface-variant);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.sleep-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  font-size: 0.875rem;
+}
+
+.sleep-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sleep-table tbody tr:hover {
+  background-color: var(--mat-sys-surface-container-highest);
+}
+
+/* Actions column styling */
+.actions-column {
+  width: 80px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Loading and error states */
+.loading-container,
+.error-container,
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.error-container {
+  color: var(--mat-sys-error);
+}
+
+.pagination-info {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+/* Tablet and up: Better spacing */
+@media (min-width: 600px) {
+  .sleep-list-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header-section {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1.5rem;
+    margin-bottom: 0;
+  }
+
+  .filter-section {
+    flex: 0 0 auto;
+    margin: 0;
+    order: 1;
+  }
+
+  .filter-fields {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .filter-field {
+    max-width: 140px;
+  }
+
+  .page-title {
+    font-size: 2rem;
+    margin: 0;
+    flex-shrink: 0;
+    order: 2;
+    flex: 1;
+    text-align: center;
+  }
+
+  .header-actions {
+    flex-direction: row;
+    gap: 0.75rem;
+    flex-shrink: 0;
+    order: 3;
+  }
+
+  .sleep-table th,
+  .sleep-table td {
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* Desktop: Even more spacing */
+@media (min-width: 960px) {
+  .sleep-list-container {
+    padding: 3rem;
+  }
+
+  .header-section {
+    gap: 2rem;
+  }
+
+  .filter-field {
+    max-width: 150px;
+  }
+}

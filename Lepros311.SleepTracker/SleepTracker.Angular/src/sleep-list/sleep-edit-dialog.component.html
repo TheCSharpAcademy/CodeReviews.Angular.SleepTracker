@@ -1,0 +1,116 @@
+<div class="dialog-container">
+  <h2 mat-dialog-title>Edit Sleep Record</h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="editForm" class="edit-form">
+      <!-- Start Date/Time -->
+      <div class="form-section">
+        <h3 class="section-label">Sleep</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field date-field">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="startPicker" formControlName="startDate">
+            <mat-datepicker-toggle matIconSuffix [for]="startPicker"></mat-datepicker-toggle>
+            <mat-datepicker #startPicker></mat-datepicker>
+          </mat-form-field>
+
+          <div class="time-group">
+            <mat-form-field appearance="outline" class="form-field time-field">
+              <mat-label>Hour</mat-label>
+              <mat-select formControlName="startHour">
+                @for (hour of hours; track hour) {
+                  <mat-option [value]="hour">{{ formatHour(hour) }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <span class="time-separator">:</span>
+
+            <mat-form-field appearance="outline" class="form-field time-field">
+              <mat-label>Minute</mat-label>
+              <mat-select formControlName="startMinute">
+                @for (minute of minutes; track minute) {
+                  <mat-option [value]="minute">{{ formatMinute(minute) }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field period-field">
+              <mat-label>Period</mat-label>
+              <mat-select formControlName="startPeriod">
+                @for (period of periods; track period) {
+                  <mat-option [value]="period">{{ period }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <!-- End Date/Time -->
+      <div class="form-section">
+        <h3 class="section-label">Wake</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline" class="form-field date-field">
+            <mat-label>Date</mat-label>
+            <input matInput [matDatepicker]="endPicker" formControlName="endDate">
+            <mat-datepicker-toggle matIconSuffix [for]="endPicker"></mat-datepicker-toggle>
+            <mat-datepicker #endPicker></mat-datepicker>
+          </mat-form-field>
+
+          <div class="time-group">
+            <mat-form-field appearance="outline" class="form-field time-field">
+              <mat-label>Hour</mat-label>
+              <mat-select formControlName="endHour">
+                @for (hour of hours; track hour) {
+                  <mat-option [value]="hour">{{ formatHour(hour) }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <span class="time-separator">:</span>
+
+            <mat-form-field appearance="outline" class="form-field time-field">
+              <mat-label>Minute</mat-label>
+              <mat-select formControlName="endMinute">
+                @for (minute of minutes; track minute) {
+                  <mat-option [value]="minute">{{ formatMinute(minute) }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="form-field period-field">
+              <mat-label>Period</mat-label>
+              <mat-select formControlName="endPeriod">
+                @for (period of periods; track period) {
+                  <mat-option [value]="period">{{ period }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error message -->
+      @if (error()) {
+        <div class="error-message">
+          {{ error() }}
+        </div>
+      }
+
+      <!-- Action buttons inside a form-row to match the structure -->
+      <div class="form-row">
+        <div class="form-actions">
+          <button mat-button type="button" (click)="onCancel()" [disabled]="loading()">Cancel</button>
+          <button mat-raised-button type="submit" color="primary" (click)="onSubmit()" [disabled]="editForm.invalid || loading()">
+            @if (loading()) {
+              Saving...
+            } @else {
+              Save
+            }
+          </button>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+</div>

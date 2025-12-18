@@ -1,0 +1,6 @@
+@SleepTracker.Api_HostAddress = https://localhost:5000
+
+GET {{SleepTracker.Api_HostAddress}}/sleeps
+Accept: application/json
+
+###
